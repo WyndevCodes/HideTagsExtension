@@ -4,7 +4,7 @@ plugins {
 
 val id = project.property("id") as String
 val extensionName = project.property("name") as String
-val geyserApiVersion = "2.6.1"
+val geyserApiVersion = "2.8.0"
 
 repositories {
     // Repo for the Geyser API artifact
@@ -16,7 +16,7 @@ repositories {
 
 dependencies {
     // Geyser API - needed for all extensions
-    compileOnly("org.geysermc.geyser:api:$geyserApiVersion-SNAPSHOT")
+    compileOnly("org.geysermc.geyser:core:$geyserApiVersion-SNAPSHOT")
 
     // Include other dependencies here - e.g. configuration libraries.
 }
