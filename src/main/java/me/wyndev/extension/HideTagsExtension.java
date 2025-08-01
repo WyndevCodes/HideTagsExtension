@@ -1,7 +1,7 @@
 package me.wyndev.extension;
 
 import org.geysermc.event.subscribe.Subscribe;
-import org.geysermc.geyser.api.event.bedrock.SessionLoginEvent;
+import org.geysermc.geyser.api.event.bedrock.SessionJoinEvent;
 import org.geysermc.geyser.api.event.lifecycle.GeyserPostInitializeEvent;
 import org.geysermc.geyser.api.extension.Extension;
 import org.geysermc.geyser.session.GeyserSession;
@@ -18,7 +18,7 @@ public class HideTagsExtension implements Extension {
     }
 
     @Subscribe
-    public void onLogin(SessionLoginEvent event) {
+    public void onLogin(SessionJoinEvent event) {
         if (!(event.connection() instanceof GeyserSession geyserSession)) return;
 
         this.logger().info("User with name " + event.connection().javaUsername() + " has a valid geyser session! Hiding item tags.");
